@@ -1,0 +1,542 @@
+<!-- Màn hình trận đấu -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Space Grotesk', sans-serif; }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(13, 127, 242, 0.5);
+        }
+        .hp-gradient-p1 {
+            background: linear-gradient(90deg, #0d7ff2 0%, #3b82f6 100%);
+        }
+        .hp-gradient-p2 {
+            background: linear-gradient(270deg, #ef4444 0%, #f87171 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 overflow-hidden h-screen w-screen flex flex-col">
+<!-- Top Battle HUD -->
+<div class="relative z-10 w-full pt-4 px-4 flex flex-col gap-2">
+<div class="flex justify-between items-start gap-4 h-24">
+<!-- Player 1 Stats -->
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-end px-1">
+<span class="font-bold text-xl uppercase tracking-widest text-primary italic">Neon Strike</span>
+<span class="text-xs font-semibold opacity-80">92%</span>
+</div>
+<div class="h-6 w-full bg-slate-800 rounded-lg overflow-hidden border border-slate-700/50">
+<div class="h-full hp-gradient-p1 w-[92%] transition-all duration-500"></div>
+</div>
+<div class="flex gap-1 mt-1">
+<div class="h-1.5 w-1/3 bg-primary rounded-full"></div>
+<div class="h-1.5 w-1/3 bg-primary rounded-full"></div>
+<div class="h-1.5 w-1/3 bg-slate-700 rounded-full"></div>
+</div>
+</div>
+<!-- Timer -->
+<div class="flex flex-col items-center justify-center -mt-2">
+<div class="bg-slate-900/80 border-2 border-primary rounded-xl px-4 py-2 flex items-center justify-center neon-glow">
+<span class="text-3xl font-bold tabular-nums">84</span>
+</div>
+<div class="mt-1">
+<span class="text-[10px] uppercase font-bold tracking-tighter text-primary">Round 2</span>
+</div>
+</div>
+<!-- Player 2 Stats -->
+<div class="flex-1 flex flex-col gap-1">
+<div class="flex justify-between items-end px-1 flex-row-reverse">
+<span class="font-bold text-xl uppercase tracking-widest text-red-500 italic">Shadow Blade</span>
+<span class="text-xs font-semibold opacity-80">45%</span>
+</div>
+<div class="h-6 w-full bg-slate-800 rounded-lg overflow-hidden border border-slate-700/50 flex justify-end">
+<div class="h-full hp-gradient-p2 w-[45%] transition-all duration-500"></div>
+</div>
+<div class="flex gap-1 mt-1 justify-end">
+<div class="h-1.5 w-1/3 bg-slate-700 rounded-full"></div>
+<div class="h-1.5 w-1/3 bg-red-500 rounded-full"></div>
+<div class="h-1.5 w-1/3 bg-red-500 rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Arena / Game World -->
+<div class="fixed inset-0 z-0 bg-cover bg-center" data-alt="Cyberpunk neon city street at night arena" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCXHU3w93rxKlsWE5hAvHtvMI--HxWGfFqgStXnTWoU5JaB7tUmWDeu6yfC-0I7gxv6GGwrSfyBCUXJ62ojNCkYd5zZmmGQIAPxO7AOr6bcjepfBujFYSf5IUr63MGRvmXeH8Zq-nsPIseOf0R7hEgFKiwdQgmuhngZqT4mB67z4Sv_5Vimg2rik_C2j43I9fSur9CFAhi92_GzmCyf-9_0PUKbEbQqdMPvYjMuiXfAqT3bvQ-QFUJNQx1dBdqgSnAGje7rEeM_rYrp');">
+<!-- Overlay for atmospheric lighting -->
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-background-dark/60 opacity-80"></div>
+<div class="absolute inset-0 bg-primary/5"></div>
+<!-- Characters Layer (Conceptual representation) -->
+<div class="absolute inset-x-0 bottom-24 flex justify-around items-end px-20">
+<!-- P1 Character Shadow/Placeholder -->
+<div class="w-64 h-96 relative">
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-48 h-8 bg-black/40 blur-xl rounded-full"></div>
+<img alt="Cyberpunk fighter neon armor" class="object-contain h-full w-full drop-shadow-[0_0_20px_rgba(13,127,242,0.4)]" data-alt="Futuristic warrior with blue neon highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK6B1s72e5Xr3pQ5rxUkO87rML3fSjawCby5NUrVI8o_NpQuBmKDhWRMNiBb5ECNygDIhDJ4jmKzcNV5LEGx13bhdKiXCyzHDvuZd89TFQM9QUmpFPIeQ5_kA97-7GlfT0tHY5yqUxbZYeN0pLPpvJQHkqJdNZMus9yJ1BSIQjpymEqZXOfZ2jJ9lLY-9azNH8hs8EUYx4XBSZk5sf4pjHDhsAIWcXCMTctMY8dEi3U99dYKcER6Nu-8oYM-2NArFFqqVGeZeN60Yj"/>
+</div>
+<!-- VS Effect -->
+<div class="absolute bottom-48 left-1/2 -translate-x-1/2 opacity-20 select-none">
+<span class="text-9xl font-black italic tracking-tighter text-white">VS</span>
+</div>
+<!-- P2 Character Shadow/Placeholder -->
+<div class="w-64 h-96 relative scale-x-[-1]">
+<div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-48 h-8 bg-black/40 blur-xl rounded-full"></div>
+<img alt="Dark ninja warrior red eyes" class="object-contain h-full w-full drop-shadow-[0_0_20px_rgba(239,68,68,0.4)]" data-alt="Stealthy ninja with red glowing accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjk3T197YgsSudJaje_IM2bL6GQ_rqLes9R3Cn2DwnKmHYZVlMZ9ptpScrER44K08amb6vH8qHJpc9Cu3zxSqiET442dUNY169bw5w3MBEsDqB8zwmAhHbHeek19AO24DSWTPulmGv-ntjAJmMsHhdOBpVPNCivXZjvmdVozLTCJxcvfXd8C0_pN1rOSmaH0_lsTnU4IHdiv0hUg9qqAOt_v4S2UVB-chElIRNjMLVjHYie5Cg0YuGTOx6FtvdWmnrK5bvQn_avOtK"/>
+</div>
+</div>
+</div>
+<!-- Controls Overlay -->
+<div class="mt-auto relative z-10 p-8 flex justify-between items-end pointer-events-none">
+<!-- Virtual D-Pad / Joystick -->
+<div class="pointer-events-auto bg-slate-900/40 backdrop-blur-md rounded-full p-6 border border-white/10 relative w-48 h-48 flex items-center justify-center">
+<div class="absolute inset-0 border-4 border-primary/20 rounded-full"></div>
+<!-- Joystick Knob -->
+<div class="size-16 bg-gradient-to-br from-slate-700 to-slate-900 rounded-full shadow-2xl border-2 border-primary/50 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">drag_pan</span>
+</div>
+<!-- Directional Hints -->
+<span class="material-symbols-outlined absolute top-2 text-slate-500/50">keyboard_arrow_up</span>
+<span class="material-symbols-outlined absolute bottom-2 text-slate-500/50">keyboard_arrow_down</span>
+<span class="material-symbols-outlined absolute left-2 text-slate-500/50">keyboard_arrow_left</span>
+<span class="material-symbols-outlined absolute right-2 text-slate-500/50">keyboard_arrow_right</span>
+</div>
+<!-- Action Buttons -->
+<div class="pointer-events-auto grid grid-cols-2 gap-4 items-end">
+<!-- Special Button -->
+<div class="col-span-2 flex justify-center mb-4">
+<button class="size-20 rounded-full bg-primary/20 border-4 border-primary text-primary flex flex-col items-center justify-center neon-glow group active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-3xl">bolt</span>
+<span class="text-[10px] font-bold uppercase">Special</span>
+</button>
+</div>
+<!-- Punch Button -->
+<button class="size-20 rounded-full bg-slate-900/60 border-2 border-slate-500 backdrop-blur-md text-slate-100 flex flex-col items-center justify-center active:bg-primary/40 active:border-primary transition-all">
+<span class="material-symbols-outlined text-2xl">sports_mma</span>
+<span class="text-[10px] font-bold uppercase">Punch</span>
+</button>
+<!-- Kick Button -->
+<button class="size-20 rounded-full bg-slate-900/60 border-2 border-slate-500 backdrop-blur-md text-slate-100 flex flex-col items-center justify-center active:bg-primary/40 active:border-primary transition-all">
+<span class="material-symbols-outlined text-2xl">rebase_edit</span>
+<span class="text-[10px] font-bold uppercase">Kick</span>
+</button>
+</div>
+</div>
+<!-- Bottom Indicator -->
+<div class="relative z-10 flex justify-center pb-4 pointer-events-none">
+<div class="px-6 py-1 bg-primary/10 backdrop-blur-sm border border-primary/20 rounded-full">
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-primary/80">Press Start to Pause</p>
+</div>
+</div>
+</body></html>
+
+<!-- Màn hình chính (Home) -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEON STRIKE - Cyberpunk Fighting Game</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(13, 127, 242, 0.8), 0 0 20px rgba(13, 127, 242, 0.4);
+        }
+        .cyber-border {
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 antialiased overflow-x-hidden">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- Top Header -->
+<header class="flex items-center bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md p-4 sticky top-0 z-50 border-b border-primary/20">
+<div class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">menu</span>
+</div>
+<h1 class="text-primary text-xl font-bold leading-tight tracking-widest flex-1 text-center neon-glow italic">NEON STRIKE</h1>
+<div class="flex w-10 items-center justify-end">
+<button class="flex size-10 items-center justify-center rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<main class="flex-1 flex flex-col">
+<!-- Hero / Background Section -->
+<div class="relative @container px-4 py-6">
+<div class="relative w-full aspect-[4/3] @[480px]:aspect-video rounded-xl overflow-hidden border border-primary/30 shadow-[0_0_30px_rgba(13,127,242,0.15)] bg-slate-900">
+<div class="absolute inset-0 bg-gradient-to-t from-background-dark via-transparent to-transparent z-10"></div>
+<img alt="Cyberpunk city street with neon lights" class="w-full h-full object-cover opacity-60" data-alt="Futuristic cyberpunk city street at night with glowing blue neon lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi3JCqfpiubStwQ9PosQOq2UwqMYYSBpC6T664PMrtUvGqqGQZkNEnB-SwZjm6pTdlweUC8-IM5n1q_bP00lbm3x-Gfoku8R4QSXUVaqrNJOcmwLk1-3Vy1SOwg7UBVfi-eZvhOlt4hv-yFUO8QLXbjr_5lORACWqVgnKExcvQ30CyWpUa8q3_11IZG9G1GtFBfimaShOPYtn8x-8mCR6uVH7XwmaQU44Uy3752gBIVzwFrv-X1TIU3EeEw-yx0JRaIRbcDjoPqyjp"/>
+<div class="absolute inset-0 z-20 flex flex-col items-center justify-center p-6 text-center">
+<div class="mb-2 bg-primary/20 backdrop-blur-sm border border-primary/50 px-3 py-1 rounded text-[10px] font-bold tracking-[0.3em] uppercase text-primary">Season 01: Grid Runner</div>
+<h2 class="text-5xl @[480px]:text-7xl font-extrabold text-slate-100 italic tracking-tighter mb-4 neon-glow">NEON<br/>STRIKE</h2>
+<div class="flex items-center gap-4 text-sm font-medium text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs text-primary">group</span> 12.4k Online</span>
+<span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+<span>Server: NA-West</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex flex-col gap-4 px-4 pb-12 max-w-md mx-auto w-full">
+<!-- Big Play Button -->
+<div class="group relative">
+<div class="absolute -inset-0.5 bg-primary rounded-lg blur opacity-30 group-hover:opacity-60 transition duration-300"></div>
+<button class="relative flex w-full h-16 items-center justify-center overflow-hidden rounded-lg bg-primary text-white text-xl font-black leading-normal tracking-[0.2em] shadow-lg shadow-primary/20">
+<span class="truncate italic">BATTLE NOW</span>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 opacity-50">
+<span class="material-symbols-outlined text-3xl">play_arrow</span>
+</div>
+</button>
+</div>
+<!-- Secondary Actions -->
+<div class="grid grid-cols-1 gap-3">
+<button class="group flex h-14 items-center justify-between px-6 bg-slate-200/50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 text-base font-bold tracking-wider hover:bg-primary/10 hover:border-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">groups</span>
+<span class="truncate">CHARACTERS</span>
+</div>
+<span class="text-xs text-slate-500 dark:text-slate-400 font-normal">24 Unlocked</span>
+</button>
+<button class="group flex h-14 items-center justify-between px-6 bg-slate-200/50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 text-base font-bold tracking-wider hover:bg-primary/10 hover:border-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">military_tech</span>
+<span class="truncate">LEADERBOARD</span>
+</div>
+<span class="material-symbols-outlined text-slate-400">chevron_right</span>
+</button>
+<button class="group flex h-14 items-center justify-between px-6 bg-slate-200/50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-slate-200 text-base font-bold tracking-wider hover:bg-primary/10 hover:border-primary/50 transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">settings</span>
+<span class="truncate">SETTINGS</span>
+</div>
+</button>
+</div>
+<!-- News/Event Card -->
+<div class="mt-4 p-4 rounded-xl bg-primary/5 border border-primary/20 flex gap-4 items-center">
+<div class="size-16 rounded-lg overflow-hidden shrink-0 border border-primary/30">
+<img alt="New character preview" class="w-full h-full object-cover" data-alt="Close up of a futuristic helmet with blue glowing visor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAG3_fMJRr2yDrLygAFP_L2Pdvv7I8A9b6tR48JBGEv1EDi6g8AU-OoO8dY9ACp_gK_La4KeXpcnzVZVbMbk0TVMMynJZFiesU8oNYsF3-1X08dummNOBWlt48-IbFjswVcJoSWd_ALCIS2qzheExcQXXJSQQpgoqhorUhsDu8o7rG8SVbFnKFP7T4ytNMNR_u6rEpJ_C73prMfvj7_5B5lXlNJH7WsSN4QyegzMmxPps-Cy806BSwMc21YvGeE8C7vQM1MC3lgWFsZ"/>
+</div>
+<div class="flex-1">
+<p class="text-[10px] text-primary font-bold uppercase tracking-wider">New Event</p>
+<h4 class="text-sm font-bold dark:text-slate-100">Cyber Night Market</h4>
+<p class="text-xs text-slate-500 dark:text-slate-400">Unlock limited skins now</p>
+</div>
+<span class="material-symbols-outlined text-primary/60">arrow_forward_ios</span>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="flex gap-2 border-t border-slate-200 dark:border-slate-800 bg-background-light dark:bg-slate-900/90 backdrop-blur-lg px-4 pb-6 pt-3 sticky bottom-0 z-50">
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-primary" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined fill-1">home</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Home</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Store</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Vault</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">trophy</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Ranks</span>
+</a>
+<a class="flex flex-1 flex-col items-center justify-center gap-1 text-slate-400 dark:text-slate-500 hover:text-primary transition-colors" href="#">
+<div class="flex h-8 items-center justify-center">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Social</span>
+</a>
+</nav>
+</div>
+</body></html>
+
+<!-- Chọn nhân vật -->
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0d7ff2",
+                        "background-light": "#f5f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<title>CyberStrike - Character Selection</title>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen overflow-x-hidden">
+<div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark">
+<div class="flex items-center bg-slate-200/50 dark:bg-slate-800/50 backdrop-blur-md p-4 sticky top-0 z-50 border-b border-primary/20 justify-between">
+<div class="text-primary flex size-12 shrink-0 items-center justify-center cursor-pointer hover:bg-primary/10 rounded-full transition-colors">
+<span class="material-symbols-outlined">arrow_back</span>
+</div>
+<div class="flex flex-col items-center">
+<h2 class="text-primary text-xl font-bold leading-tight tracking-widest uppercase">Select Your Fighter</h2>
+<p class="text-[10px] text-slate-500 dark:text-slate-400 tracking-[0.3em] uppercase">Tournament Protocol 4.0</p>
+</div>
+<div class="flex w-12 items-center justify-end">
+<button class="flex cursor-pointer items-center justify-center rounded-full size-10 bg-transparent text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+<main class="flex flex-col lg:grid lg:grid-cols-12 gap-6 p-4 lg:p-8 max-w-7xl mx-auto w-full">
+<div class="lg:col-span-3 flex flex-col gap-6 order-2 lg:order-1">
+<div class="relative group overflow-hidden rounded-xl border-2 border-primary bg-primary/5 p-4">
+<div class="absolute top-0 left-0 bg-primary text-[10px] px-2 py-0.5 font-bold text-white">PLAYER 1</div>
+<div class="aspect-[3/4] rounded-lg bg-cover bg-center mb-4 border border-primary/30" data-alt="Cyberpunk warrior with glowing blue visor and metallic armor" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBNf6AymQ7m-YuaoY45u_2881wn1MwBgjv-Rmh9QClsgMH9e1Hx0HO7hTRbXiw2d_qOVTAF9PP7R93DwA76fpeBaWil4oqfcqrx9zUCaplG-iG_CHLLj4vaQbNQfv9JUinkJSEt2a4RpTHWmdtxjy71GM-WhXQLnXAxngGu1T_mhspPQe_-Ah-Wsl50m_NCPE_pitTzGx2fMV3eir0E5M_IM0my2SNMNhtl39IgAEtrC28YRLzhqFX0tNKN8Hi_-CGRggbYCI0SeX_I");'></div>
+<h3 class="text-2xl font-bold text-primary mb-1">ZERO</h3>
+<p class="text-xs text-slate-400 mb-4 tracking-wider uppercase">Class: Infiltrator</p>
+<div class="space-y-4">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-xs font-bold text-slate-300">HP</span>
+<span class="text-sm font-bold text-primary">1200</span>
+</div>
+<div class="h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 75%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-xs font-bold text-slate-300">POWER</span>
+<span class="text-sm font-bold text-primary">85</span>
+</div>
+<div class="h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 85%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-xs font-bold text-slate-300">SPEED</span>
+<span class="text-sm font-bold text-primary">92</span>
+</div>
+<div class="h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary" style="width: 92%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-6 order-1 lg:order-2">
+<div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+<div class="relative aspect-square rounded-lg border-2 border-primary bg-primary/20 cursor-pointer overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110" data-alt="Fighter profile: Zero" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDulWXshVTG9sJimxfGVKRwPBHU50ss0ANRNFPGFMeHJtBsFpfwgpeUzxkKQ0zGYNFT9i8qurI5T7GL3abzDvbH2c4ejrI71bvlEI8PTDseIl0KaM3OnlolG-nsRPR5iFT0TFzSpd2VPdZhpLLhuXNEP-RC-LPyVhjBlgXKrOi-FuZHY31PWVgBcDMAwYlhgjWz-45O0GhOrJCbi_F5y2Mel1ndJoHh99hBfACJMeJTE9YBKFZLDQuvurn4rrL8t9isBguIvutpEp1v");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-primary/80 p-1 text-center">
+<p class="text-[10px] font-bold text-white uppercase">Zero</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Kenshi" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDTBWE95oz8_i3oJhR71DVIRNNKZLWGuYoC7DhOob-eD9ErTLjVmipaCl_tFjE9F7T4tSCh04AnQfpNe1xqfHwGCbL5JPNqRB5mec5Q8aHCeyrfxm3K2wEBTisEFElT2Yyfpolng90v5gwDqo9sTbBhqV0GbaogoSm1mi0n1uozg-YKAM9cfLq2C5N_sWUKAaSYAShBXTRk-BcCxb2RuEDiVR2iY8yHZihoX8CWgH7GS15pkr7NwVQI_O0IznvV1YfwsNFoMCxSOQI5");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Kenshi</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border-2 border-red-500 bg-red-500/20 cursor-pointer overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110" data-alt="Fighter profile: Maelstrom" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDVL4ritoQ4-9SKPmuTtVjCmaVgBEnp3wiFxA0Ioxkz1_5_4olrvEFX2HsoCxjNzIEmSz4pz53q7LF7j77C-gcSVpQ_FkxqH1SgmDHLZMQuvbcKk8d_1r6SqgEbl8fddf5-a18_oyw0hGBOkhc2vF93mef4krgzDUcyhq_vFPrhTT4A7W2MqCwzFN2Uj_8pepDX-NidO9HZx1R_Fo9cjIxm4b0SXKxUYBgTaP8cSyeG5pJR7LG1ZRyOIYSDA-l9wyiYf9qr8_SsYREt");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-red-500/80 p-1 text-center">
+<p class="text-[10px] font-bold text-white uppercase">Maelstrom</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Nova" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCHjnjxZLloajINPjpFB5M7_5_LeESKumG8KPdLBvvviVPVfctxchJkU4UVrGLN8_eH4E5O1tY5S_VJlBjLGoUnHDKon6MKWfBCRWTCAy11ehGEOz7vfkXWsERsbSfUqhB7iphC506WPRknA3C8SPHgbHs27SLgypEt3pUaUwLi9BThwjagPxuXmgexxzCY1y4QIj6TV7vuojpf3ICrc4VXoEaeON-V6HveHmyJEHhX2s6FJfE7PgYWkeHeUX5n68zIMsCeuo9Nxn62");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Nova</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Rift" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBgBZNe3UQv4mPv2lfEddUMA_CXYYCFxm7iCuRsIiPKSO8EQ-IJogYs8xD5dCi00ugoI9OQT8gTy_NYrfrGkrIbuQ72Nfrk6XhCQ5Dh2_veGrP1gayGfjQOaBf-LcPyd4T09XneCThXA8xwBlA9vR2G6zUV0tD_f6UH6eWhVCrh22oo0jC3mTkWoiUT9cEtui0XongFNizbmfvGD4mMzQkRnuO9qj_n74Bar_cejEtjjQlgW_fWJd4SzOxqYi48yf2VO3D6lz9G7Obk");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Rift</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Siren" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBKFZM-XkwN3I--ccXH_bfO8wj0qiG5mZFZXfStMiX1eml2BbmutYyompjKiVYkquJAmdiIdIpEHqmDm2oZJABVoyw-4xCteXzR3Q-Cky6kk9dxhgLXF-W9qRLi-E5tsKbBcNuniWCnxDPdFdxm-YPcpeT6PsB5uh_1mKqNyVsGdZInxoU2xJ1W_fLkU7lVZIqt2i_pHQvUt7D7EEV4mxDiA8bSPk-qpRx6-HtdtyU1qi2fdohgH8glx7xvOC1Q9xpRQm5YZjLcBV0K");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Siren</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Volt" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAoZr4pw0re9InTlT_vaMCyhHMpOtnyVc354gO4FroHj7J7d1aDxV6jNvLGYy3wK8BH0y7ikVIhgdmAoyFD50ANbjChrpJyEcDSsazWunkhwsGsK9pwV20lPnuFJ7oO-TjaPV_WxlryQxLj3pIIgdR8kHWAXyT_aqAhsQzSsTA9tdb-FScuoS8DdTVhsqZb6ADMHKXodSL010KNcmkg6DjAd6L7BT3qSWAUrAPKGN0_Dg4zVPPZeoRslWGqCtWCpsmmUkbXzqtOEHVs");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Volt</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Echo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBC_D-megsohxduVfBu7NxyoksbHz3zmzqf5s9w10P5RyAymzxNggsk1uHl4WabXAwd5X7M2OVmvVqWlcT4e-DaTLQJi0Z6OtzaPGjA8Ea0x_ChuM7lRbOiGaBKO5M9zTbejF2wURi6vgNFoEBQUyrU_MZa9M75WiujpdRYwhocoHfG2YxzW_bzw2vW-7jRxpDUmMX3ErMUiUd0vcCX2j4DuQ7_j5y0w9D71G3IJ5JOGS-o22yhmc0E_a-OIiLePGAmW6l5U3mKu1lk");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Echo</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Blaze" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDmHyBfjQwGc0_odJp_Yj3aE6s9lhRKt_oldLnujv_kWQ4vtdPK_O2LMcLUI4cl3WcWhN5iTafK7zXyn95JZxs1_4yJ1zvDHGfXFqACwQo56L5lGkxOtKGlag7Ofa6MDVvN_4wOnLdvvS3rgxotpfMTbN-TKT0iKXOkkpbkTsWg6I_sMhgG-OIbGOAcESCR3q6Tcx58rcHo2sTVDSKsmHCfEpvY0TvRhbGqLOwr3hrBakX0acBy3DxQMhEd6TAcUjtcN5vTNaJXhzba");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Blaze</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Glitch" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCbg8EYSP-5juhK4osC_8q7kFsbJfEYoC9f76DPuOc3Kp9ULsH1yZ-qyCefdIwSeNUR4ZwP7D7Blr6y82u_iDqgv67YPZEM2q33OTGjG-sTmO9-hX26y9f7r-Pd831I_cO2JRg0Zz5xONmuK2zJ9_oVcA9EU9_6_yK1T1BHNu72TVrYLyKhRZ4VN5c-n9vfDIaYGUgPpp0e_uH-dCyVwJ5QKwM9O1hxcyFy0U6EWTHGh_T09MUFNYwKfw3CtOBZr-bIunNLOcsb1znY");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Glitch</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Vex" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB_UwQC8rPytBmf5vcaDT8WjC_EEKVHWD4fj91LNKc9jALQTkVw1m8s9BnEDdQQS2dILDb6jlXtOhC51d3bkkzUtLUisPQfANsYh-SKibIS_1IHE0YP4mSz8YzHA3kxHLleleaD0B8Mo2spX9SU9Rj1DC1M5F8qYXM4JW5Lr9aRzpuSVm2g7rjQQqi0--a3elEq-W3Jj2SzLtxOWB0v_6BBWey4k8FvGEuob1Z3-QZRLRWASEy0MYMBA-ecUKy5DqWgSDQjtrqL0iLH");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Vex</p>
+</div>
+</div>
+<div class="relative aspect-square rounded-lg border border-slate-700 bg-slate-800 cursor-pointer overflow-hidden group hover:border-primary/50">
+<div class="absolute inset-0 bg-cover bg-center transition-transform group-hover:scale-110 opacity-70 group-hover:opacity-100" data-alt="Fighter profile: Oracle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAPMDrCYebkzELFp1aOWgvTCwneJhiyP1dQyFiS2qI2GiTRmAMBJJ3fukwDY8n9G9joBGBcPcMymdqhcfkJjTOMRH9Ff-xiE5R3X7YrX1yljbnOgGCc6jbtPBER1a85YIEWE-TZzD8SawqK7h3-Mjxj2gjO4cfwFp73KPDImRKvT104mZyVVao3bjtYbDk7I7-IKS_23aLQpWTZlS3lCjsgDQpycEAc1wGMAyy4PT-djaRf2IOgB2SDX4zQAZyG24Ws1LGi6IX05b7_");'></div>
+<div class="absolute bottom-0 left-0 right-0 bg-slate-900/80 p-1 text-center">
+<p class="text-[10px] font-bold text-slate-300 uppercase">Oracle</p>
+</div>
+</div>
+</div>
+<div class="mt-8 flex flex-col items-center">
+<button class="group relative px-12 py-4 bg-primary text-white font-bold text-xl tracking-[0.2em] rounded-lg overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(13,127,242,0.4)]">
+<span class="relative z-10">READY</span>
+<div class="absolute inset-0 bg-white/20 transform -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+</button>
+<p class="mt-4 text-xs text-slate-500 animate-pulse">WAITING FOR ALL PLAYERS...</p>
+</div>
+</div>
+<div class="lg:col-span-3 flex flex-col gap-6 order-3">
+<div class="relative group overflow-hidden rounded-xl border-2 border-red-500 bg-red-500/5 p-4">
+<div class="absolute top-0 right-0 bg-red-500 text-[10px] px-2 py-0.5 font-bold text-white">PLAYER 2</div>
+<div class="aspect-[3/4] rounded-lg bg-cover bg-center mb-4 border border-red-500/30" data-alt="Demonic cybernetic figure with glowing red eyes" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDVuwNK_rf5IcutRnUNwu1DxmL-OO8lzQKqMalSiH747ykXCohMszYqMr0Si_8vPB7WauyLjIuc2gsG8b91TrJG0HYoHduNjgXjx8yP8JMVV1auGYrArPdkwRm4RTFqe9IyI2cuTOuHzXcCsMpzv1VtrwPWIMtyPv_XgYDb4DkZMZsNS9joh4ewf3d5TruJnGFGNtqaPe8YwahTeGqtOl5KQQG_FZISZlIhmaDvp1gFFW0s-IOFCakbuxeu9uKTE0AmagL3iu0W_vKT");'></div>
+<h3 class="text-2xl font-bold text-red-500 mb-1 text-right uppercase tracking-tighter">Maelstrom</h3>
+<p class="text-xs text-slate-400 mb-4 tracking-wider uppercase text-right">Class: Heavy</p>
+<div class="space-y-4">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-xs font-bold text-slate-300">HP</span>
+<span class="text-sm font-bold text-red-500">1800</span>
+</div>
+<div class="h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-red-500" style="width: 95%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-xs font-bold text-slate-300">POWER</span>
+<span class="text-sm font-bold text-red-500">95</span>
+</div>
+<div class="h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-red-500" style="width: 95%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-end">
+<span class="text-xs font-bold text-slate-300">SPEED</span>
+<span class="text-sm font-bold text-red-500">45</span>
+</div>
+<div class="h-1.5 w-full bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-red-500" style="width: 45%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="mt-auto p-4 border-t border-slate-800 bg-slate-900/30">
+<div class="max-w-7xl mx-auto flex justify-between items-center text-[10px] text-slate-500 tracking-widest uppercase">
+<div class="flex gap-4">
+<span>Server: Tokyo-01</span>
+<span class="text-green-500">Ping: 14ms</span>
+</div>
+<div>© 2024 NEON ARCADE SYSTEMS</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-sm">wifi</span>
+<span class="material-symbols-outlined text-sm">database</span>
+</div>
+</div>
+</footer>
+</div>
+</body></html>
